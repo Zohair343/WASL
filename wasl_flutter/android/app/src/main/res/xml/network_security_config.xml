@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HTTPS everywhere. Plain HTTP is allowed ONLY to the local development hosts the app already accepts for
+     service URLs (same list as isValidEndpoint in remote_engine.dart): use `adb reverse tcp:8000 tcp:8000`
+     with WASL_LLM_URL=http://127.0.0.1:8000, or http://10.0.2.2:8000 from the Android emulator. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">10.0.2.2</domain>
+    </domain-config>
+</network-security-config>

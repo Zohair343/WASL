@@ -1,0 +1,2 @@
+# Generated from models/config.json (glosses the model can output). Regenerate if the model changes.
+GLOSSES = ['no_do_not', 'you', 'yes', 'why', 'who', 'where', 'when', 'what', 'walaikum_assalam', 'wait', 'understand', 'tomorrow', 'today', 'there', 'thank_you', 'student', 'sorry', 'see', 'price', 'police_station', 'please', 'now', 'name', 'like', 'I', 'hungry', 'how', 'help', 'goodbye', 'go', 'give', 'friend', 'fine', 'eat', 'drink', 'water', 'want', 'sick', 'sad', 'need', 'mother', 'hurt', 'hospital', 'home', 'happy', 'come', 'assalam_o_alaikum', 'good']

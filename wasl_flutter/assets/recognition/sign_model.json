@@ -1,0 +1,165 @@
+{
+ "format": "wasl-gru-v1",
+ "dtype": "float32",
+ "total_floats": 599088,
+ "tensors": [
+  {
+   "name": "dense_3/kernel",
+   "shape": [
+    262,
+    256
+   ],
+   "offset": 0
+  },
+  {
+   "name": "dense_3/bias",
+   "shape": [
+    256
+   ],
+   "offset": 67072
+  },
+  {
+   "name": "dense_4/kernel",
+   "shape": [
+    192,
+    128
+   ],
+   "offset": 67328
+  },
+  {
+   "name": "dense_4/bias",
+   "shape": [
+    128
+   ],
+   "offset": 91904
+  },
+  {
+   "name": "dense_5/kernel",
+   "shape": [
+    128,
+    48
+   ],
+   "offset": 92032
+  },
+  {
+   "name": "dense_5/bias",
+   "shape": [
+    48
+   ],
+   "offset": 98176
+  },
+  {
+   "name": "layer_normalization_1/gamma",
+   "shape": [
+    256
+   ],
+   "offset": 98224
+  },
+  {
+   "name": "layer_normalization_1/beta",
+   "shape": [
+    256
+   ],
+   "offset": 98480
+  },
+  {
+   "name": "gru2_f/kernel",
+   "shape": [
+    256,
+    384
+   ],
+   "offset": 98736
+  },
+  {
+   "name": "gru2_f/recurrent_kernel",
+   "shape": [
+    128,
+    384
+   ],
+   "offset": 197040
+  },
+  {
+   "name": "gru2_f/bias",
+   "shape": [
+    2,
+    384
+   ],
+   "offset": 246192
+  },
+  {
+   "name": "gru2_b/kernel",
+   "shape": [
+    256,
+    384
+   ],
+   "offset": 246960
+  },
+  {
+   "name": "gru2_b/recurrent_kernel",
+   "shape": [
+    128,
+    384
+   ],
+   "offset": 345264
+  },
+  {
+   "name": "gru2_b/bias",
+   "shape": [
+    2,
+    384
+   ],
+   "offset": 394416
+  },
+  {
+   "name": "gru3_f/kernel",
+   "shape": [
+    256,
+    288
+   ],
+   "offset": 395184
+  },
+  {
+   "name": "gru3_f/recurrent_kernel",
+   "shape": [
+    96,
+    288
+   ],
+   "offset": 468912
+  },
+  {
+   "name": "gru3_f/bias",
+   "shape": [
+    2,
+    288
+   ],
+   "offset": 496560
+  },
+  {
+   "name": "gru3_b/kernel",
+   "shape": [
+    256,
+    288
+   ],
+   "offset": 497136
+  },
+  {
+   "name": "gru3_b/recurrent_kernel",
+   "shape": [
+    96,
+    288
+   ],
+   "offset": 570864
+  },
+  {
+   "name": "gru3_b/bias",
+   "shape": [
+    2,
+    288
+   ],
+   "offset": 598512
+  }
+ ],
+ "seq_len": 30,
+ "feature_dim": 262,
+ "classes": 48
+}

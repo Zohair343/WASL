@@ -1,0 +1,8 @@
+# Copy to android/key.properties (git-ignored) and fill in YOUR release keystore.
+# To keep updating the existing Play Store listing you MUST sign with the same upload/app-signing
+# key that the React Native build used (applicationId app.wasl). WASL's keystore is not in the
+# source archive, so it has to be supplied by you.
+storeFile=/absolute/path/to/your-release.keystore
+storePassword=CHANGE_ME
+keyAlias=CHANGE_ME
+keyPassword=CHANGE_ME

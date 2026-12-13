@@ -1,0 +1,7 @@
+# Python 3.10 - 3.12 recommended (TensorFlow support)
+tensorflow>=2.13
+mediapipe>=0.10.14
+opencv-python>=4.8
+numpy
+scikit-learn
+matplotlib

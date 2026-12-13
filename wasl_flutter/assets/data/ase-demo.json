@@ -1,0 +1,563 @@
+{
+  "format": "wasl-sign-pack",
+  "formatVersion": 1,
+  "id": "ase-demo",
+  "signLanguage": "ase",
+  "title": "ASL demonstration vocabulary",
+  "license": "Original work by the WASL project. Released under CC0 for the purpose of demonstrating the animation format.",
+  "verification": "UNVERIFIED. Authored by the app developers from publicly available descriptions of common ASL signs. Not reviewed by Deaf ASL users or certified interpreters. Do not rely on these animations for real communication or teaching until reviewed.",
+  "categories": {
+    "greetings": "Greetings & courtesy",
+    "people": "People & pronouns",
+    "questions": "Questions",
+    "feelings": "Feelings",
+    "actions": "Actions",
+    "food": "Food & drink",
+    "time": "Time",
+    "everyday": "Everyday"
+  },
+  "signs": [
+    {
+      "id": "HELLO", "gloss": "HELLO", "words": ["hello", "hi", "hey"], "category": "greetings",
+      "meaning": "A greeting.", "example": "HELLO, MY NAME …", "related": ["GOODBYE", "NICE", "MEET"],
+      "description": "Flat hand starts near the temple with the fingertips by the forehead and moves outward and forward, like a relaxed salute.",
+      "keys": [
+        { "R": { "hs": "B", "loc": "temple", "off": [-0.01, 0.0, 0.03], "palm": "fwd-out", "fing": "up-in", "contact": "indexTip" }, "face": { "mouth": "smile", "brows": 0.3 } },
+        { "d": 420, "R": { "off": [0.13, 0.0, 0.17], "palm": "fwd", "fing": "up" } }
+      ]
+    },
+    {
+      "id": "GOODBYE", "gloss": "GOODBYE", "words": ["goodbye", "bye", "bye-bye"], "category": "greetings",
+      "meaning": "Farewell; a waving goodbye.", "example": "GOODBYE, SEE YOU TOMORROW.", "related": ["HELLO"],
+      "description": "Open hand raised with the palm facing forward; the fingers bend down and up repeatedly, like a wave.",
+      "keys": [
+        { "R": { "hs": "openB", "loc": "neutralHigh", "off": [0.04, 0.02, 0], "palm": "fwd", "fing": "up" }, "face": { "mouth": "smile" } },
+        { "d": 170, "R": { "hs": "bentB" } }, { "d": 170, "R": { "hs": "openB" } },
+        { "d": 170, "R": { "hs": "bentB" } }, { "d": 170, "R": { "hs": "openB" } }
+      ]
+    },
+    {
+      "id": "THANK-YOU", "gloss": "THANK-YOU", "words": ["thank you", "thanks", "thank", "thankyou"], "category": "greetings",
+      "meaning": "An expression of gratitude.", "example": "THANK-YOU FOR HELP.", "related": ["PLEASE", "GOOD"],
+      "description": "Fingertips of a flat hand start at the chin, then the hand moves forward and down, ending palm up.",
+      "keys": [
+        { "R": { "hs": "openB", "loc": "chin", "off": [0.0, 0.0, 0.0], "palm": "back", "fing": "up-back", "contact": "middleTip" }, "face": { "mouth": "smile" } },
+        { "d": 480, "R": { "off": [0.03, -0.12, 0.32], "palm": "up", "fing": "fwd", "ease": "out" }, "face": { "head": [5, 0, 0] } }
+      ]
+    },
+    {
+      "id": "PLEASE", "gloss": "PLEASE", "words": ["please"], "category": "greetings",
+      "meaning": "Polite request.", "example": "PLEASE HELP ME.", "related": ["THANK-YOU", "SORRY"],
+      "description": "Flat palm on the chest makes a small circle.",
+      "keys": [
+        { "R": { "hs": "openB", "loc": "chest", "off": [0.0, 0.0, 0.0], "palm": "back", "fing": "up-in" } },
+        { "d": 170, "R": { "off": [0.03, -0.03, 0], "ease": "linear" } },
+        { "d": 170, "R": { "off": [0.0, -0.06, 0], "ease": "linear" } },
+        { "d": 170, "R": { "off": [-0.03, -0.03, 0], "ease": "linear" } },
+        { "d": 170, "R": { "off": [0.0, 0.0, 0.0], "ease": "linear" } },
+        { "d": 170, "R": { "off": [0.03, -0.03, 0], "ease": "linear" } },
+        { "d": 170, "R": { "off": [0.0, -0.06, 0], "ease": "linear" } },
+        { "d": 170, "R": { "off": [-0.03, -0.03, 0], "ease": "linear" } },
+        { "d": 170, "R": { "off": [0.0, 0.0, 0.0] } }
+      ]
+    },
+    {
+      "id": "SORRY", "gloss": "SORRY", "words": ["sorry", "apologize", "apology"], "category": "greetings",
+      "meaning": "Apology or regret.", "example": "SORRY, ME LATE.", "related": ["PLEASE"],
+      "description": "A-hand (fist with the thumb alongside) circles on the chest.",
+      "keys": [
+        { "R": { "hs": "A", "loc": "chest", "palm": "back", "fing": "up-in", "contact": "knuckles" }, "face": { "brows": 0.2, "mouth": "frown" } },
+        { "d": 170, "R": { "off": [0.03, -0.03, 0], "ease": "linear" } },
+        { "d": 170, "R": { "off": [0.0, -0.06, 0], "ease": "linear" } },
+        { "d": 170, "R": { "off": [-0.03, -0.03, 0], "ease": "linear" } },
+        { "d": 170, "R": { "off": [0.0, 0.0, 0.0], "ease": "linear" } },
+        { "d": 170, "R": { "off": [0.03, -0.03, 0], "ease": "linear" } },
+        { "d": 170, "R": { "off": [0.0, -0.06, 0], "ease": "linear" } },
+        { "d": 170, "R": { "off": [-0.03, -0.03, 0], "ease": "linear" } },
+        { "d": 170, "R": { "off": [0.0, 0.0, 0.0] } }
+      ]
+    },
+    {
+      "id": "NICE", "gloss": "NICE", "words": ["nice", "clean"], "category": "greetings",
+      "meaning": "Nice; pleasant (also CLEAN).", "example": "NICE MEET YOU.", "related": ["MEET", "GOOD"],
+      "description": "Dominant flat hand slides across the upturned palm of the other flat hand, from heel to fingertips.",
+      "keys": [
+        { "L": { "hs": "B", "loc": "neutralLow", "off": [-0.06, 0.02, -0.04], "palm": "up", "fing": "fwd-in" },
+          "R": { "hs": "B", "loc": { "hand": "nd", "at": "heel" }, "off": [0.0, 0.012, 0.0], "palm": "down", "fing": "fwd-in" }, "face": { "mouth": "smile" } },
+        { "d": 420, "R": { "off": [0.02, 0.012, 0.11], "ease": "linear" } }
+      ]
+    },
+    {
+      "id": "MEET", "gloss": "MEET", "words": ["meet", "meeting", "met"], "category": "greetings",
+      "meaning": "To meet someone.", "example": "NICE MEET YOU.", "related": ["NICE", "HELLO"],
+      "description": "Two index-finger hands, palms facing each other, move together until they meet.",
+      "keys": [
+        { "R": { "hs": "1", "loc": "center", "off": [0.13, 0.0, 0.0], "palm": "in", "fing": "up" },
+          "L": { "hs": "1", "loc": "center", "off": [0.13, 0.0, 0.0], "palm": "in", "fing": "up" } },
+        { "d": 380, "R": { "off": [0.028, 0.0, 0.0] }, "L": { "off": [0.028, 0.0, 0.0] } }
+      ]
+    },
+    {
+      "id": "ME", "gloss": "ME", "words": ["i", "me", "myself"], "category": "people",
+      "meaning": "First person pronoun (I / me).", "example": "ME DEAF.", "related": ["YOU", "MY"],
+      "description": "Index finger points to (touches) the signer's chest.",
+      "keys": [
+        { "R": { "hs": "1", "loc": "chest", "off": [0.0, 0.0, 0.05], "palm": "in", "fing": "back", "contact": "indexTip" } },
+        { "d": 200, "R": { "off": [0.0, 0.0, 0.005] } }
+      ]
+    },
+    {
+      "id": "YOU", "gloss": "YOU", "words": ["you"], "category": "people",
+      "meaning": "Second person pronoun.", "example": "YOU DEAF?", "related": ["ME", "YOUR"],
+      "description": "Index finger points forward toward the person addressed.",
+      "keys": [
+        { "R": { "hs": "1", "loc": "neutral", "off": [0.0, 0.02, -0.04], "palm": "down", "fing": "fwd" } },
+        { "d": 220, "R": { "off": [0.0, 0.02, 0.04] } }
+      ]
+    },
+    {
+      "id": "MY", "gloss": "MY", "words": ["my", "mine"], "category": "people",
+      "meaning": "Possessive (my / mine).", "example": "MY NAME …", "related": ["ME", "YOUR"],
+      "description": "Flat palm placed on the chest.",
+      "keys": [
+        { "R": { "hs": "openB", "loc": "chest", "off": [0.0, 0.0, 0.05], "palm": "back", "fing": "up-in" } },
+        { "d": 220, "R": { "off": [0.0, 0.0, 0.0] } }
+      ]
+    },
+    {
+      "id": "YOUR", "gloss": "YOUR", "words": ["your", "yours"], "category": "people",
+      "meaning": "Possessive (your / yours).", "example": "YOUR NAME WHAT?", "related": ["YOU", "MY"],
+      "description": "Flat hand, palm facing forward, pushes slightly toward the person addressed.",
+      "keys": [
+        { "R": { "hs": "openB", "loc": "neutral", "off": [0.0, 0.03, -0.04], "palm": "fwd", "fing": "up" } },
+        { "d": 220, "R": { "off": [0.0, 0.03, 0.04] } }
+      ]
+    },
+    {
+      "id": "NAME", "gloss": "NAME", "words": ["name", "named", "called"], "category": "people",
+      "meaning": "Name; to be named.", "example": "MY NAME …", "related": ["MY", "YOUR"],
+      "description": "Two H-hands (index and middle extended together); the dominant fingers tap twice across the non-dominant fingers.",
+      "keys": [
+        { "L": { "hs": "H", "loc": "neutral", "off": [-0.01, -0.03, -0.02], "palm": "in", "fing": "fwd-in" },
+          "R": { "hs": "H", "loc": { "hand": "nd", "at": "middleTip" }, "off": [-0.05, 0.06, -0.025], "palm": "in-down", "fing": "fwd-in-in" } },
+        { "d": 150, "R": { "off": [-0.04, 0.024, -0.025] } },
+        { "d": 150, "R": { "off": [-0.05, 0.06, -0.025] } },
+        { "d": 150, "R": { "off": [-0.04, 0.024, -0.025] } }
+      ]
+    },
+    {
+      "id": "MOTHER", "gloss": "MOTHER", "words": ["mother", "mom", "mum", "mommy"], "category": "people",
+      "meaning": "Mother.", "example": "MY MOTHER DEAF.", "related": ["FATHER", "FAMILY"],
+      "description": "Open 5-hand; the thumb tip taps the chin twice.",
+      "keys": [
+        { "R": { "hs": "5", "loc": "chin", "off": [0.0, 0.0, 0.03], "palm": "in", "fing": "up", "contact": "thumbTip" } },
+        { "d": 150, "R": { "off": [0.0, 0.0, 0.0] } }, { "d": 150, "R": { "off": [0.0, 0.0, 0.03] } }, { "d": 150, "R": { "off": [0.0, 0.0, 0.0] } }
+      ]
+    },
+    {
+      "id": "FATHER", "gloss": "FATHER", "words": ["father", "dad", "daddy"], "category": "people",
+      "meaning": "Father.", "example": "MY FATHER HEARING.", "related": ["MOTHER", "FAMILY"],
+      "description": "Open 5-hand; the thumb tip taps the forehead twice.",
+      "keys": [
+        { "R": { "hs": "5", "loc": "forehead", "off": [0.0, 0.0, 0.03], "palm": "in", "fing": "up", "contact": "thumbTip" } },
+        { "d": 150, "R": { "off": [0.0, 0.0, 0.0] } }, { "d": 150, "R": { "off": [0.0, 0.0, 0.03] } }, { "d": 150, "R": { "off": [0.0, 0.0, 0.0] } }
+      ]
+    },
+    {
+      "id": "FAMILY", "gloss": "FAMILY", "words": ["family"], "category": "people",
+      "meaning": "Family.", "example": "MY FAMILY BIG.", "related": ["MOTHER", "FATHER"],
+      "description": "Two F-hands start together, palms forward, and circle outward and back until the little-finger sides meet, palms facing the signer.",
+      "keys": [
+        { "R": { "hs": "F", "loc": "center", "off": [0.03, 0.03, 0.0], "palm": "fwd", "fing": "up" },
+          "L": { "hs": "F", "loc": "center", "off": [0.03, 0.03, 0.0], "palm": "fwd", "fing": "up" } },
+        { "d": 300, "R": { "off": [0.13, 0.0, -0.05], "palm": "fwd-in", "ease": "linear" }, "L": { "off": [0.13, 0.0, -0.05], "palm": "fwd-in", "ease": "linear" } },
+        { "d": 300, "R": { "off": [0.035, -0.02, -0.1], "palm": "back" }, "L": { "off": [0.035, -0.02, -0.1], "palm": "back" } }
+      ]
+    },
+    {
+      "id": "DEAF", "gloss": "DEAF", "words": ["deaf"], "category": "people",
+      "meaning": "Deaf; a member of the Deaf community.", "example": "ME DEAF.", "related": ["HEARING", "SIGN"],
+      "description": "Index finger touches the cheek near the ear, then near the corner of the mouth.",
+      "keys": [
+        { "R": { "hs": "1", "loc": "cheek", "off": [0.02, 0.02, 0.0], "palm": "back", "fing": "up-in", "contact": "indexTip" } },
+        { "d": 300, "R": { "loc": "mouth", "off": [0.04, -0.005, 0.0] } }
+      ]
+    },
+    {
+      "id": "HEARING", "gloss": "HEARING", "words": ["hearing"], "category": "people",
+      "meaning": "Hearing (a person who is not Deaf).", "example": "MY FATHER HEARING.", "related": ["DEAF"],
+      "description": "Horizontal index finger makes small forward circles in front of the mouth.",
+      "keys": [
+        { "R": { "hs": "1", "loc": "mouth", "off": [0.01, 0.0, 0.04], "palm": "down", "fing": "in", "contact": "indexTip" } },
+        { "d": 150, "R": { "off": [0.01, 0.02, 0.07], "ease": "linear" } },
+        { "d": 150, "R": { "off": [0.01, 0.0, 0.1], "ease": "linear" } },
+        { "d": 150, "R": { "off": [0.01, -0.02, 0.07], "ease": "linear" } },
+        { "d": 150, "R": { "off": [0.01, 0.0, 0.04], "ease": "linear" } },
+        { "d": 150, "R": { "off": [0.01, 0.02, 0.07], "ease": "linear" } },
+        { "d": 150, "R": { "off": [0.01, 0.0, 0.1] } }
+      ]
+    },
+    {
+      "id": "WHAT", "gloss": "WHAT", "words": ["what"], "category": "questions",
+      "meaning": "What? (question word)", "example": "YOUR NAME WHAT?", "related": ["WHERE", "HOW"],
+      "description": "Both open hands, palms up, shake slightly side to side; eyebrows lowered.",
+      "keys": [
+        { "R": { "hs": "5", "loc": "neutral", "off": [0.06, -0.05, -0.02], "palm": "up", "fing": "fwd-out" },
+          "L": { "hs": "5", "loc": "neutral", "off": [0.06, -0.05, -0.02], "palm": "up", "fing": "fwd-out" }, "face": { "brows": -0.8 } },
+        { "d": 140, "R": { "off": [0.09, -0.05, -0.02] }, "L": { "off": [0.03, -0.05, -0.02] } },
+        { "d": 140, "R": { "off": [0.04, -0.05, -0.02] }, "L": { "off": [0.08, -0.05, -0.02] } },
+        { "d": 140, "R": { "off": [0.08, -0.05, -0.02] }, "L": { "off": [0.04, -0.05, -0.02] } }
+      ]
+    },
+    {
+      "id": "WHERE", "gloss": "WHERE", "words": ["where"], "category": "questions",
+      "meaning": "Where? (question word)", "example": "BATHROOM WHERE?", "related": ["WHAT"],
+      "description": "Index finger pointing up wags side to side; eyebrows lowered.",
+      "keys": [
+        { "R": { "hs": "1", "loc": "neutralHigh", "off": [0.04, 0.0, 0.0], "palm": "fwd", "fing": "up" }, "face": { "brows": -0.8 } },
+        { "d": 150, "R": { "fing": "up-in" } }, { "d": 150, "R": { "fing": "up-out" } },
+        { "d": 150, "R": { "fing": "up-in" } }, { "d": 150, "R": { "fing": "up" } }
+      ]
+    },
+    {
+      "id": "HOW", "gloss": "HOW", "words": ["how"], "category": "questions",
+      "meaning": "How? (question word)", "example": "HOW YOU?", "related": ["WHAT"],
+      "description": "Both bent hands start with the backs of the fingers together, then roll forward so the palms turn up.",
+      "keys": [
+        { "R": { "hs": "bentB", "loc": "center", "off": [0.03, 0.0, 0.0], "palm": "down-in", "fing": "down-in", "contact": "knuckles" },
+          "L": { "hs": "bentB", "loc": "center", "off": [0.03, 0.0, 0.0], "palm": "down-in", "fing": "down-in", "contact": "knuckles" }, "face": { "brows": -0.7 } },
+        { "d": 380, "R": { "off": [0.05, 0.0, 0.04], "palm": "up", "fing": "fwd-in" }, "L": { "off": [0.05, 0.0, 0.04], "palm": "up", "fing": "fwd-in" } }
+      ]
+    },
+    {
+      "id": "YES", "gloss": "YES", "words": ["yes", "yeah", "yep"], "category": "everyday",
+      "meaning": "Yes.", "example": "YES, ME DEAF.", "related": ["NO"],
+      "description": "S-hand (fist) nods up and down at the wrist; the head may nod too.",
+      "keys": [
+        { "R": { "hs": "S", "loc": "neutral", "off": [0.03, 0.04, 0.0], "palm": "fwd", "fing": "up" } },
+        { "d": 170, "R": { "palm": "fwd-down", "fing": "fwd-up" }, "face": { "head": [7, 0, 0] } },
+        { "d": 170, "R": { "palm": "fwd", "fing": "up" }, "face": { "head": [0, 0, 0] } },
+        { "d": 170, "R": { "palm": "fwd-down", "fing": "fwd-up" }, "face": { "head": [7, 0, 0] } },
+        { "d": 170, "R": { "palm": "fwd", "fing": "up" }, "face": { "head": [0, 0, 0] } }
+      ]
+    },
+    {
+      "id": "NO", "gloss": "NO", "words": ["no", "nope"], "category": "everyday",
+      "meaning": "No.", "example": "NO, ME HEARING.", "related": ["YES", "NOT"],
+      "description": "Index and middle fingers, extended together, snap closed onto the thumb (twice).",
+      "keys": [
+        { "R": { "hs": "N2open", "loc": "neutral", "off": [0.03, 0.04, 0.0], "palm": "fwd-down", "fing": "up-fwd" } },
+        { "d": 150, "R": { "hs": "N2closed" }, "face": { "head": [0, 8, 0] } },
+        { "d": 150, "R": { "hs": "N2open" }, "face": { "head": [0, -8, 0] } },
+        { "d": 150, "R": { "hs": "N2closed" }, "face": { "head": [0, 0, 0] } }
+      ]
+    },
+    {
+      "id": "NOT", "gloss": "NOT", "words": ["not", "don't", "dont", "doesn't", "doesnt", "isn't", "isnt", "aren't", "arent", "never"], "category": "everyday",
+      "meaning": "Negation (not).", "example": "ME NOT UNDERSTAND.", "related": ["NO"],
+      "description": "Thumb of an A-hand under the chin flicks forward; typically with a head shake.",
+      "keys": [
+        { "R": { "hs": "10", "loc": "chin", "off": [0.0, -0.01, 0.0], "palm": "in", "fing": "up-back", "contact": "thumbTip" } },
+        { "d": 260, "R": { "off": [0.0, -0.03, 0.14], "fing": "up-fwd", "ease": "out" } }
+      ]
+    },
+    {
+      "id": "GOOD", "gloss": "GOOD", "words": ["good", "well"], "category": "feelings",
+      "meaning": "Good.", "example": "GOOD MORNING.", "related": ["THANK-YOU", "FINE"],
+      "description": "Fingertips of a flat hand start at the chin and move down onto the upturned palm of the other hand.",
+      "keys": [
+        { "L": { "hs": "B", "loc": "neutralLow", "off": [0.0, 0.03, 0.0], "palm": "up", "fing": "fwd-in" },
+          "R": { "hs": "openB", "loc": "chin", "off": [0.0, 0.0, 0.0], "palm": "back", "fing": "up-back", "contact": "middleTip" }, "face": { "mouth": "smile" } },
+        { "d": 420, "R": { "loc": { "hand": "nd", "at": "palm" }, "off": [0.0, 0.01, 0.0], "palm": "up", "fing": "fwd", "contact": "back" } }
+      ]
+    },
+    {
+      "id": "FINE", "gloss": "FINE", "words": ["fine", "ok", "okay", "alright"], "category": "feelings",
+      "meaning": "Fine; OK.", "example": "ME FINE.", "related": ["GOOD"],
+      "description": "Thumb of an open 5-hand taps the chest.",
+      "keys": [
+        { "R": { "hs": "5", "loc": "chest", "off": [0.0, 0.0, 0.04], "palm": "in", "fing": "up", "contact": "thumbTip" } },
+        { "d": 160, "R": { "off": [0.0, 0.0, 0.0] } }, { "d": 160, "R": { "off": [0.0, 0.0, 0.04] } }, { "d": 160, "R": { "off": [0.0, 0.0, 0.0] } }
+      ]
+    },
+    {
+      "id": "HAPPY", "gloss": "HAPPY", "words": ["happy", "glad", "happiness"], "category": "feelings",
+      "meaning": "Happy; glad.", "example": "ME HAPPY MEET YOU.", "related": ["LIKE", "LOVE"],
+      "description": "Flat hand brushes upward on the chest twice, with a happy facial expression.",
+      "keys": [
+        { "R": { "hs": "openB", "loc": "chest", "off": [0.0, -0.05, 0.0], "palm": "back", "fing": "in" }, "face": { "mouth": "smile", "brows": 0.4 } },
+        { "d": 220, "R": { "off": [0.0, 0.03, 0.02] } }, { "d": 200, "R": { "off": [0.0, -0.05, 0.0] } }, { "d": 220, "R": { "off": [0.0, 0.03, 0.02] } }
+      ]
+    },
+    {
+      "id": "LOVE", "gloss": "LOVE", "words": ["love", "loves", "loved"], "category": "feelings",
+      "meaning": "Love.", "example": "ME LOVE MY FAMILY.", "related": ["LIKE", "I-LOVE-YOU"],
+      "description": "Both fists are crossed over the chest, as in a hug.",
+      "keys": [
+        { "R": { "hs": "S", "loc": "neutral", "off": [0.02, 0.06, -0.08], "palm": "back", "fing": "up-in" },
+          "L": { "hs": "S", "loc": "neutral", "off": [0.02, 0.04, -0.06], "palm": "back", "fing": "up-in" }, "face": { "mouth": "smile" } },
+        { "d": 380, "R": { "loc": "chest", "off": [-0.07, 0.03, 0.0], "contact": "knuckles" }, "L": { "loc": "chest", "off": [-0.065, 0.0, 0.035], "contact": "knuckles" } }
+      ],
+      "notes": "Fists cross at the wrists in a hugging position; the solver keeps a small gap to avoid the arms intersecting."
+    },
+    {
+      "id": "I-LOVE-YOU", "gloss": "I-LOVE-YOU", "words": ["i love you", "ily"], "category": "feelings",
+      "meaning": "I love you (single sign combining I, L and Y).", "example": "I-LOVE-YOU!", "related": ["LOVE"],
+      "description": "Thumb, index and little finger extended, palm facing forward, held up with a small shake.",
+      "keys": [
+        { "R": { "hs": "ILY", "loc": "neutralHigh", "off": [0.04, 0.0, 0.0], "palm": "fwd", "fing": "up" }, "face": { "mouth": "smile", "brows": 0.3 } },
+        { "d": 160, "R": { "off": [0.06, 0.0, 0.0] } }, { "d": 160, "R": { "off": [0.03, 0.0, 0.0] } }
+      ]
+    },
+    {
+      "id": "LIKE", "gloss": "LIKE", "words": ["like", "likes", "liked"], "category": "feelings",
+      "meaning": "To like.", "example": "ME LIKE SCHOOL.", "related": ["LOVE", "HAPPY"],
+      "description": "Open hand at the chest pulls forward while the thumb and middle finger close together.",
+      "keys": [
+        { "R": { "hs": "5", "loc": "chest", "off": [0.0, 0.0, 0.0], "palm": "back", "fing": "up-in", "contact": "middleTip" } },
+        { "d": 380, "R": { "hs": "8", "off": [0.0, 0.0, 0.14] } }
+      ]
+    },
+    {
+      "id": "HELP", "gloss": "HELP", "words": ["help", "helps", "helped", "helping", "assist"], "category": "actions",
+      "meaning": "To help.", "example": "PLEASE HELP ME.", "related": ["PLEASE"],
+      "description": "Dominant A-hand (thumb up) rests on the upturned palm of the other flat hand; both rise together.",
+      "keys": [
+        { "L": { "hs": "B", "loc": "neutralLow", "off": [0.0, 0.0, 0.0], "palm": "up", "fing": "fwd-in" },
+          "R": { "hs": "10", "loc": { "hand": "nd", "at": "palm" }, "off": [0.0, 0.035, 0.0], "palm": "in", "fing": "fwd", "contact": "palm" } },
+        { "d": 380, "L": { "off": [0.0, 0.1, 0.0] } }
+      ]
+    },
+    {
+      "id": "WANT", "gloss": "WANT", "words": ["want", "wants", "wanted"], "category": "actions",
+      "meaning": "To want.", "example": "ME WANT WATER.", "related": ["NEED", "LIKE"],
+      "description": "Both clawed hands, palms up, pull back toward the body.",
+      "keys": [
+        { "R": { "hs": "bent5", "loc": "neutral", "off": [0.04, -0.04, 0.06], "palm": "up", "fing": "fwd" },
+          "L": { "hs": "bent5", "loc": "neutral", "off": [0.04, -0.04, 0.06], "palm": "up", "fing": "fwd" } },
+        { "d": 380, "R": { "hs": "claw5", "off": [0.04, -0.03, -0.06] }, "L": { "hs": "claw5", "off": [0.04, -0.03, -0.06] } }
+      ]
+    },
+    {
+      "id": "NEED", "gloss": "NEED", "words": ["need", "needs", "must", "should"], "category": "actions",
+      "meaning": "To need; must.", "example": "ME NEED HELP.", "related": ["WANT"],
+      "description": "X-hand (hooked index) bends down at the wrist twice.",
+      "keys": [
+        { "R": { "hs": "X", "loc": "neutral", "off": [0.03, 0.02, 0.0], "palm": "down", "fing": "fwd" } },
+        { "d": 170, "R": { "off": [0.03, -0.03, 0.0], "fing": "fwd-down" } },
+        { "d": 170, "R": { "off": [0.03, 0.02, 0.0], "fing": "fwd" } },
+        { "d": 170, "R": { "off": [0.03, -0.03, 0.0], "fing": "fwd-down" } }
+      ]
+    },
+    {
+      "id": "UNDERSTAND", "gloss": "UNDERSTAND", "words": ["understand", "understands", "understood", "understanding"], "category": "actions",
+      "meaning": "To understand.", "example": "YOU UNDERSTAND?", "related": ["KNOW", "LEARN"],
+      "description": "Fist beside the forehead; the index finger flicks up.",
+      "keys": [
+        { "R": { "hs": "S", "loc": "temple", "off": [0.03, -0.05, 0.06], "palm": "back", "fing": "up-in" } },
+        { "d": 260, "R": { "hs": "1" } }
+      ]
+    },
+    {
+      "id": "KNOW", "gloss": "KNOW", "words": ["know", "knows", "knew", "known"], "category": "actions",
+      "meaning": "To know.", "example": "ME KNOW.", "related": ["UNDERSTAND", "LEARN"],
+      "description": "Fingertips of a bent flat hand tap the side of the forehead.",
+      "keys": [
+        { "R": { "hs": "openB", "loc": "temple", "off": [-0.02, 0.0, 0.05], "palm": "back-in", "fing": "up-in", "contact": "middleTip" } },
+        { "d": 160, "R": { "off": [-0.02, 0.0, 0.01] } }, { "d": 160, "R": { "off": [-0.02, 0.0, 0.05] } }, { "d": 160, "R": { "off": [-0.02, 0.0, 0.01] } }
+      ]
+    },
+    {
+      "id": "LEARN", "gloss": "LEARN", "words": ["learn", "learns", "learned", "learning", "study"], "category": "actions",
+      "meaning": "To learn.", "example": "ME LEARN SIGN.", "related": ["KNOW", "SCHOOL"],
+      "description": "Dominant fingers pick something up from the upturned palm of the other hand and bring it to the forehead, closing into a flat O.",
+      "keys": [
+        { "L": { "hs": "B", "loc": "neutralLow", "off": [0.0, 0.04, 0.0], "palm": "up", "fing": "fwd-in" },
+          "R": { "hs": "claw5", "loc": { "hand": "nd", "at": "palm" }, "off": [0.0, 0.03, 0.0], "palm": "down", "fing": "fwd-in", "contact": "middleTip" } },
+        { "d": 200, "R": { "hs": "flatO" } },
+        { "d": 420, "R": { "loc": "forehead", "off": [0.0, 0.0, 0.0], "palm": "back", "fing": "up", "contact": "middleTip" } }
+      ]
+    },
+    {
+      "id": "SIGN", "gloss": "SIGN", "words": ["sign", "signs", "signing", "sign language", "asl"], "category": "actions",
+      "meaning": "Sign; sign language.", "example": "ME LEARN SIGN.", "related": ["DEAF", "LEARN"],
+      "description": "Both index fingers alternately circle toward the body in front of the chest.",
+      "keys": [
+        { "R": { "hs": "1", "loc": "center", "off": [0.07, 0.04, 0.0], "palm": "down-in", "fing": "in-fwd" },
+          "L": { "hs": "1", "loc": "center", "off": [0.07, -0.04, 0.0], "palm": "down-in", "fing": "in-fwd" } },
+        { "d": 170, "R": { "off": [0.07, 0.0, -0.05], "ease": "linear" }, "L": { "off": [0.07, 0.0, 0.05], "ease": "linear" } },
+        { "d": 170, "R": { "off": [0.07, -0.04, 0.0], "ease": "linear" }, "L": { "off": [0.07, 0.04, 0.0], "ease": "linear" } },
+        { "d": 170, "R": { "off": [0.07, 0.0, 0.05], "ease": "linear" }, "L": { "off": [0.07, 0.0, -0.05], "ease": "linear" } },
+        { "d": 170, "R": { "off": [0.07, 0.04, 0.0] }, "L": { "off": [0.07, -0.04, 0.0] } }
+      ]
+    },
+    {
+      "id": "FINISH", "gloss": "FINISH", "words": ["finish", "finished", "done", "already", "complete"], "category": "actions",
+      "meaning": "Finished; done; already (also used as a completion marker).", "example": "ME EAT FINISH.", "related": ["NOW"],
+      "description": "Both open hands, palms toward the signer, flip outward so the palms face forward/out.",
+      "keys": [
+        { "R": { "hs": "5", "loc": "neutral", "off": [0.04, 0.05, -0.05], "palm": "back", "fing": "up" },
+          "L": { "hs": "5", "loc": "neutral", "off": [0.04, 0.05, -0.05], "palm": "back", "fing": "up" } },
+        { "d": 300, "R": { "off": [0.1, 0.0, 0.02], "palm": "fwd-out", "fing": "up-out", "ease": "snap" }, "L": { "off": [0.1, 0.0, 0.02], "palm": "fwd-out", "fing": "up-out", "ease": "snap" } }
+      ]
+    },
+    {
+      "id": "STOP", "gloss": "STOP", "words": ["stop", "stops", "stopped"], "category": "actions",
+      "meaning": "Stop.", "example": "STOP!", "related": ["WAIT"],
+      "description": "Little-finger edge of the dominant flat hand chops down onto the upturned palm of the other hand.",
+      "keys": [
+        { "L": { "hs": "B", "loc": "neutralLow", "off": [0.0, 0.03, 0.0], "palm": "up", "fing": "fwd-in" },
+          "R": { "hs": "B", "loc": { "hand": "nd", "at": "palm" }, "off": [0.0, 0.14, 0.0], "palm": "in", "fing": "fwd", "contact": "pinkySide" }, "face": { "brows": -0.3, "mouth": "tense" } },
+        { "d": 220, "R": { "off": [0.0, 0.005, 0.0], "ease": "in" } }
+      ]
+    },
+    {
+      "id": "WAIT", "gloss": "WAIT", "words": ["wait", "waiting", "waited"], "category": "actions",
+      "meaning": "To wait.", "example": "WAIT, PLEASE.", "related": ["STOP"],
+      "description": "Both open hands, palms up, held to the side; the fingers wiggle.",
+      "keys": [
+        { "R": { "hs": "5", "loc": "neutral", "off": [0.1, -0.02, 0.06], "palm": "up", "fing": "fwd-in" },
+          "L": { "hs": "5", "loc": "neutral", "off": [-0.0, -0.02, -0.04], "palm": "up", "fing": "fwd-in" } },
+        { "d": 140, "R": { "hs": "bent5" }, "L": { "hs": "bent5" } }, { "d": 140, "R": { "hs": "5" }, "L": { "hs": "5" } },
+        { "d": 140, "R": { "hs": "bent5" }, "L": { "hs": "bent5" } }, { "d": 140, "R": { "hs": "5" }, "L": { "hs": "5" } }
+      ]
+    },
+    {
+      "id": "GO", "gloss": "GO", "words": ["go", "goes", "going", "went", "leave"], "category": "actions",
+      "meaning": "To go.", "example": "ME GO HOME.", "related": ["HOME"],
+      "description": "Both index fingers, pointing up near the body, arc forward to point ahead.",
+      "keys": [
+        { "R": { "hs": "1", "loc": "neutral", "off": [0.06, 0.06, -0.1], "palm": "in", "fing": "up" },
+          "L": { "hs": "1", "loc": "neutral", "off": [0.04, 0.02, -0.12], "palm": "in", "fing": "up" } },
+        { "d": 380, "R": { "off": [0.07, -0.02, 0.1], "palm": "down", "fing": "fwd" }, "L": { "off": [0.05, -0.05, 0.08], "palm": "down", "fing": "fwd" } }
+      ]
+    },
+    {
+      "id": "WORK", "gloss": "WORK", "words": ["work", "works", "worked", "working", "job"], "category": "everyday",
+      "meaning": "Work; job.", "example": "ME GO WORK.", "related": ["SCHOOL"],
+      "description": "Dominant fist taps the back of the wrist of the other fist twice.",
+      "keys": [
+        { "L": { "hs": "S", "loc": "neutralLow", "off": [0.0, 0.03, 0.0], "palm": "down", "fing": "fwd-in" },
+          "R": { "hs": "S", "loc": { "hand": "nd", "at": "back" }, "off": [0.0, 0.06, -0.03], "palm": "down", "fing": "fwd-in", "contact": "heel" } },
+        { "d": 160, "R": { "off": [0.0, 0.0, -0.03] } }, { "d": 160, "R": { "off": [0.0, 0.06, -0.03] } }, { "d": 160, "R": { "off": [0.0, 0.0, -0.03] } }
+      ]
+    },
+    {
+      "id": "SCHOOL", "gloss": "SCHOOL", "words": ["school", "class"], "category": "everyday",
+      "meaning": "School.", "example": "ME GO SCHOOL.", "related": ["LEARN", "WORK"],
+      "description": "Dominant flat hand claps twice onto the upturned palm of the other hand.",
+      "keys": [
+        { "L": { "hs": "B", "loc": "neutralLow", "off": [0.0, 0.03, 0.0], "palm": "up", "fing": "fwd-in" },
+          "R": { "hs": "B", "loc": { "hand": "nd", "at": "palm" }, "off": [0.0, 0.09, 0.0], "palm": "down", "fing": "fwd-in" } },
+        { "d": 150, "R": { "off": [0.0, 0.005, 0.0] } }, { "d": 150, "R": { "off": [0.0, 0.09, 0.0] } }, { "d": 150, "R": { "off": [0.0, 0.005, 0.0] } }
+      ]
+    },
+    {
+      "id": "HOME", "gloss": "HOME", "words": ["home", "house"], "category": "everyday",
+      "meaning": "Home.", "example": "ME GO HOME.", "related": ["GO"],
+      "description": "Flat-O fingertips touch near the corner of the mouth, then the cheek.",
+      "keys": [
+        { "R": { "hs": "flatO", "loc": "mouth", "off": [0.035, 0.0, 0.0], "palm": "back", "fing": "up-in", "contact": "middleTip" } },
+        { "d": 300, "R": { "loc": "cheek", "off": [0.005, 0.0, 0.0] } }
+      ]
+    },
+    {
+      "id": "BATHROOM", "gloss": "BATHROOM", "words": ["bathroom", "toilet", "restroom", "washroom"], "category": "everyday",
+      "meaning": "Bathroom; toilet.", "example": "BATHROOM WHERE?", "related": ["WHERE"],
+      "description": "T-hand shakes side to side.",
+      "keys": [
+        { "R": { "hs": "T", "loc": "neutral", "off": [0.04, 0.04, 0.0], "palm": "fwd", "fing": "up" } },
+        { "d": 140, "R": { "off": [0.07, 0.04, 0.0] } }, { "d": 140, "R": { "off": [0.02, 0.04, 0.0] } },
+        { "d": 140, "R": { "off": [0.07, 0.04, 0.0] } }, { "d": 140, "R": { "off": [0.04, 0.04, 0.0] } }
+      ]
+    },
+    {
+      "id": "EAT", "gloss": "EAT", "words": ["eat", "eats", "ate", "eating", "food"], "category": "food",
+      "meaning": "To eat; food.", "example": "ME WANT EAT.", "related": ["DRINK"],
+      "description": "Fingertips of a flat-O hand tap the mouth twice.",
+      "keys": [
+        { "R": { "hs": "flatO", "loc": "mouth", "off": [0.0, 0.0, 0.04], "palm": "back", "fing": "up-back", "contact": "middleTip" } },
+        { "d": 160, "R": { "off": [0.0, 0.0, 0.005] } }, { "d": 160, "R": { "off": [0.0, 0.0, 0.04] } }, { "d": 160, "R": { "off": [0.0, 0.0, 0.005] } }
+      ]
+    },
+    {
+      "id": "DRINK", "gloss": "DRINK", "words": ["drink", "drinks", "drank", "drinking"], "category": "food",
+      "meaning": "To drink.", "example": "ME WANT DRINK.", "related": ["EAT", "WATER"],
+      "description": "C-hand, as if holding a cup, tips toward the mouth.",
+      "keys": [
+        { "R": { "hs": "C", "loc": "chin", "off": [0.0, -0.03, 0.03], "palm": "in", "fing": "up-back", "contact": "thumbTip" } },
+        { "d": 380, "R": { "off": [0.0, 0.0, 0.03], "fing": "up-back-back" }, "face": { "head": [-6, 0, 0] } }
+      ]
+    },
+    {
+      "id": "WATER", "gloss": "WATER", "words": ["water"], "category": "food",
+      "meaning": "Water.", "example": "ME WANT WATER.", "related": ["DRINK"],
+      "description": "W-hand; the index finger taps the chin twice.",
+      "keys": [
+        { "R": { "hs": "W", "loc": "chin", "off": [0.0, 0.0, 0.03], "palm": "in", "fing": "up", "contact": "indexTip" } },
+        { "d": 150, "R": { "off": [0.0, 0.0, 0.0] } }, { "d": 150, "R": { "off": [0.0, 0.0, 0.03] } }, { "d": 150, "R": { "off": [0.0, 0.0, 0.0] } }
+      ]
+    },
+    {
+      "id": "MORE", "gloss": "MORE", "words": ["more", "again"], "category": "food",
+      "meaning": "More.", "example": "WANT MORE?", "related": ["FINISH"],
+      "description": "Fingertips of two flat-O hands tap together twice.",
+      "keys": [
+        { "R": { "hs": "flatO", "loc": "center", "off": [0.06, 0.0, 0.0], "palm": "down-in", "fing": "in", "contact": "middleTip" },
+          "L": { "hs": "flatO", "loc": "center", "off": [0.06, 0.0, 0.0], "palm": "down-in", "fing": "in", "contact": "middleTip" } },
+        { "d": 160, "R": { "off": [0.01, 0.0, 0.0] }, "L": { "off": [0.01, 0.0, 0.0] } },
+        { "d": 160, "R": { "off": [0.06, 0.0, 0.0] }, "L": { "off": [0.06, 0.0, 0.0] } },
+        { "d": 160, "R": { "off": [0.01, 0.0, 0.0] }, "L": { "off": [0.01, 0.0, 0.0] } }
+      ]
+    },
+    {
+      "id": "NOW", "gloss": "NOW", "words": ["now", "today", "current"], "category": "time",
+      "meaning": "Now (also used for TODAY in this demo).", "example": "ME GO NOW.", "related": ["TOMORROW", "YESTERDAY"],
+      "description": "Both bent hands, palms up, drop down slightly in front of the body.",
+      "keys": [
+        { "R": { "hs": "bentB", "loc": "neutral", "off": [0.07, 0.03, 0.0], "palm": "up", "fing": "fwd" },
+          "L": { "hs": "bentB", "loc": "neutral", "off": [0.07, 0.03, 0.0], "palm": "up", "fing": "fwd" } },
+        { "d": 280, "R": { "off": [0.07, -0.05, 0.0] }, "L": { "off": [0.07, -0.05, 0.0] } }
+      ],
+      "notes": "ASL TODAY is usually NOW + DAY; this demo maps 'today' to NOW only."
+    },
+    {
+      "id": "TOMORROW", "gloss": "TOMORROW", "words": ["tomorrow"], "category": "time",
+      "meaning": "Tomorrow.", "example": "SEE YOU TOMORROW.", "related": ["YESTERDAY", "NOW"],
+      "description": "Thumb of an A-hand on the cheek arcs forward.",
+      "keys": [
+        { "R": { "hs": "10", "loc": "cheek", "off": [0.0, 0.0, 0.0], "palm": "in", "fing": "up-back", "contact": "thumbTip" } },
+        { "d": 360, "R": { "off": [0.02, -0.01, 0.14], "fing": "up-fwd", "ease": "out" } }
+      ]
+    },
+    {
+      "id": "YESTERDAY", "gloss": "YESTERDAY", "words": ["yesterday"], "category": "time",
+      "meaning": "Yesterday.", "example": "YESTERDAY ME WORK.", "related": ["TOMORROW"],
+      "description": "Thumb of an A-hand moves from near the corner of the mouth back toward the ear.",
+      "keys": [
+        { "R": { "hs": "10", "loc": "cheek", "off": [-0.01, -0.02, 0.0], "palm": "in", "fing": "up-back", "contact": "thumbTip" } },
+        { "d": 360, "R": { "loc": "ear", "off": [0.01, 0.0, 0.04], "fing": "up-back-back" } }
+      ]
+    },
+    {
+      "id": "MORNING", "gloss": "MORNING", "words": ["morning"], "category": "time",
+      "meaning": "Morning.", "example": "GOOD MORNING.", "related": ["NIGHT", "GOOD"],
+      "description": "Non-dominant arm horizontal across the body; the dominant flat hand, palm up, rises from the crook of the elbow like the sun rising.",
+      "keys": [
+        { "L": { "hs": "B", "loc": "stomach", "off": [0.04, 0.03, 0.12], "palm": "down", "fing": "in" },
+          "R": { "hs": "B", "loc": "neutral", "off": [0.12, -0.12, 0.0], "palm": "back-up", "fing": "fwd-up" } },
+        { "d": 420, "R": { "off": [0.12, 0.05, 0.0], "palm": "back", "fing": "up-fwd" } }
+      ]
+    },
+    {
+      "id": "NIGHT", "gloss": "NIGHT", "words": ["night", "tonight", "evening"], "category": "time",
+      "meaning": "Night.", "example": "GOOD NIGHT.", "related": ["MORNING"],
+      "description": "Non-dominant arm horizontal; the dominant bent hand moves down over its wrist like the sun setting.",
+      "keys": [
+        { "L": { "hs": "B", "loc": "stomach", "off": [0.04, 0.05, 0.14], "palm": "down", "fing": "in" },
+          "R": { "hs": "bentB", "loc": { "hand": "nd", "at": "back" }, "off": [0.0, 0.07, 0.0], "palm": "down", "fing": "fwd-in" } },
+        { "d": 380, "R": { "off": [0.0, 0.02, 0.06], "fing": "fwd-down" } }
+      ]
+    }
+  ]
+}
