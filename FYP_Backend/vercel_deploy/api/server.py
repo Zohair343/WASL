@@ -103,7 +103,7 @@ def _parse_slots(body):
 
 @app.get("/")
 def root():
-    return jsonify(service="wasl-sentence-server", ok=True)
+    return jsonify(service="wasl-sentence-server", ok=True, llm=_client() is not None, model=DEFAULT_MODEL)
 
 
 @app.get("/healthz")
@@ -139,3 +139,17 @@ def sentence():
         app.logger.warning("sentence fallback/warning: %s", r["warning"])
     return jsonify(sentence=r["sentence"], chosen=r["chosen"], switched=r["switched"],
                    source=r["source"], fallback=fallback)
+
+
+# Path-independent fallbacks: depending on how the platform routes a request, Flask can receive an unexpected path
+# (for example the rewrite target). Anything that is not one of the exact routes above is answered by method:
+# GET -> health report, POST -> sentence. The app only needs "POST something -> sentence".
+@app.post("/", defaults={"_p": ""})
+@app.post("/<path:_p>")
+def post_any(_p):
+    return sentence()
+
+
+@app.get("/<path:_p>")
+def get_any(_p):
+    return healthz()
