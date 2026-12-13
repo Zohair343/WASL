@@ -47,9 +47,10 @@ def translate_to_urdu(client, model: str, english: str, chosen, temperature: flo
     err = ""
     for _ in range(attempts):
         try:
-            cfg = types.GenerateContentConfig(system_instruction=SYSTEM_INSTRUCTION, temperature=temperature,
-                                              response_mime_type="application/json")
-            resp = client.models.generate_content(model=model, contents=json.dumps(payload, ensure_ascii=False), config=cfg)
+            from llm_tuning import generate        # optional GEMINI_THINKING setting (off by default)
+            resp = generate(client, model, json.dumps(payload, ensure_ascii=False),
+                            dict(system_instruction=SYSTEM_INSTRUCTION, temperature=temperature,
+                                 response_mime_type="application/json"))
             text = str(parse_json(resp.text or "").get("urdu", "")).strip()
             if is_valid_urdu(text):
                 return text, ""

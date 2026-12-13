@@ -22,6 +22,7 @@ import gloss_llm                                   # unchanged desktop module
 from gloss_config import GLOSSES as _GLOSSES
 from gloss_llm import DEFAULT_MODEL, SentenceBuilder
 from translate_ur import translate_to_urdu
+from llm_tuning import TunedBuilder
 
 GLOSSES = set(_GLOSSES)
 MAX_SIGNS = 8
@@ -125,7 +126,8 @@ def sentence():
     except ValueError as e:
         return _bad(str(e))
     lang = "ur" if isinstance(body, dict) and body.get("lang") == "ur" else "en"   # optional; default English
-    builder = SentenceBuilder(model=DEFAULT_MODEL, client=_client())
+    t_all = time.perf_counter()
+    builder = TunedBuilder(model=DEFAULT_MODEL, client=_client())
     r = builder.build(slots)                       # same prompt, rules, retry and validation as live_llm.py
     for attempt in range(2):                       # transient network errors only (not key/quota/model/rule errors)
         w = str(r.get("warning", ""))
@@ -140,15 +142,23 @@ def sentence():
     fallback = not str(r.get("source", "")).startswith("gemini")
     if r.get("warning"):
         app.logger.warning("sentence fallback/warning: %s", r["warning"])
+    english_ms = int((time.perf_counter() - t_all) * 1000)
+    translate_ms = None
     translation = None
     if lang == "ur" and not fallback:             # translate the VALIDATED English sentence; English stays in `sentence`
+        t_tr = time.perf_counter()
         text, terr = translate_to_urdu(_client(), DEFAULT_MODEL, r["sentence"], r["chosen"])
+        translate_ms = int((time.perf_counter() - t_tr) * 1000)
         if text:
             translation = {"lang": "ur", "text": text}
         else:
             app.logger.warning("urdu translation failed: %s", terr)
+    timing = {"english_ms": english_ms, "gemini_calls": builder.calls, "gemini_ms": builder.llm_ms,
+              "translate_ms": translate_ms, "total_ms": int((time.perf_counter() - t_all) * 1000),
+              "model": DEFAULT_MODEL, "thinking": os.environ.get("GEMINI_THINKING") or "default"}
+    app.logger.info("timing %s", timing)
     return jsonify(sentence=r["sentence"], chosen=r["chosen"], switched=r["switched"],
-                   source=r["source"], fallback=fallback, translation=translation)
+                   source=r["source"], fallback=fallback, translation=translation, timing=timing)
 
 
 # Path-independent fallbacks: depending on how the platform routes a request, Flask can receive an unexpected path
