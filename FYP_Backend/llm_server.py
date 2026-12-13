@@ -36,6 +36,7 @@ from flask import Flask, jsonify, request
 
 import gloss_llm                                   # unchanged desktop module (also loads .env)
 from gloss_llm import DEFAULT_MODEL, SentenceBuilder
+from translate_ur import translate_to_urdu
 
 HERE = Path(__file__).resolve().parent
 CFG = json.loads((HERE / "models" / "config.json").read_text())
@@ -122,17 +123,37 @@ def sentence():
         return _bad("unauthorized", 401)
     if _rate_limited(request.remote_addr or "?"):
         return _bad("rate limited", 429)
+    body = request.get_json(silent=True)
     try:
-        slots = _parse_slots(request.get_json(silent=True))
+        slots = _parse_slots(body)
     except ValueError as e:
         return _bad(str(e))
+    lang = "ur" if isinstance(body, dict) and body.get("lang") == "ur" else "en"   # optional; default English
     builder = SentenceBuilder(model=DEFAULT_MODEL, client=_client())
     r = builder.build(slots)                       # same prompt, rules, retry and validation as live_llm.py
+    # Transient network failures (DNS "getaddrinfo failed", connection reset, timeout) are retried a few times;
+    # key / quota / model errors and rule-breaking answers are NOT retried (the desktop logic already handles those).
+    for attempt in range(3):
+        w = str(r.get("warning", ""))
+        transient = r.get("source") == "fallback" and w.startswith("LLM call failed") and any(
+            k in w for k in ("ConnectError", "getaddrinfo", "ConnectTimeout", "ReadTimeout", "RemoteProtocolError", "ConnectionError", "Timeout"))
+        if not transient:
+            break
+        app.logger.warning("transient network error to Gemini, retry %d/3", attempt + 1)
+        time.sleep(1.5 * (attempt + 1))
+        r = builder.build(slots)
     fallback = not str(r.get("source", "")).startswith("gemini")
     if r.get("warning"):
         app.logger.warning("sentence fallback/warning: %s", r["warning"])
+    translation = None
+    if lang == "ur" and not fallback:             # translate the VALIDATED English sentence; English stays in `sentence`
+        text, terr = translate_to_urdu(_client(), DEFAULT_MODEL, r["sentence"], r["chosen"])
+        if text:
+            translation = {"lang": "ur", "text": text}
+        else:
+            app.logger.warning("urdu translation failed: %s", terr)
     return jsonify(sentence=r["sentence"], chosen=r["chosen"], switched=r["switched"],
-                   source=r["source"], fallback=fallback)
+                   source=r["source"], fallback=fallback, translation=translation)
 
 
 def main():

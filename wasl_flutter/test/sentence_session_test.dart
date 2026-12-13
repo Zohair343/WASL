@@ -168,6 +168,39 @@ void main() {
       expect(await SentenceClient(endpoint: base, timeout: const Duration(milliseconds: 200)).build(slots, Completer<void>().future), isNull);
     });
 
+    test('language: English requests carry no lang field (older servers unaffected)', () async {
+      final c = SentenceClient(endpoint: base);
+      await c.build(slots, Completer<void>().future);
+      expect(lastBody!.containsKey('lang'), isFalse);
+    });
+
+    test('language: Urdu is requested with lang=ur and the Urdu text is used', () async {
+      reply = {
+        'sentence': 'I am hungry.',
+        'fallback': false,
+        'translation': {'lang': 'ur', 'text': 'میں بھوکا ہوں۔'},
+      };
+      final c = SentenceClient(endpoint: base)..language = 'ur';
+      final r = await c.build(slots, Completer<void>().future);
+      expect(lastBody!['lang'], 'ur');
+      expect(r!.sentence, 'میں بھوکا ہوں۔');
+      expect(r.fallback, isFalse);
+    });
+
+    test('language: Urdu requested but no translation returned -> the English sentence is used', () async {
+      reply = {'sentence': 'I am hungry.', 'fallback': false, 'translation': null};
+      final c = SentenceClient(endpoint: base)..language = 'ur';
+      expect((await c.build(slots, Completer<void>().future))!.sentence, 'I am hungry.');
+      reply = {'sentence': 'I am hungry.', 'fallback': false, 'translation': {'lang': 'ur', 'text': '  '}};
+      expect((await c.build(slots, Completer<void>().future))!.sentence, 'I am hungry.');
+    });
+
+    test('language: English requested ignores any translation field', () async {
+      reply = {'sentence': 'I am hungry.', 'fallback': false, 'translation': {'lang': 'ur', 'text': 'میں بھوکا ہوں۔'}};
+      final c = SentenceClient(endpoint: base); // language 'en'
+      expect((await c.build(slots, Completer<void>().future))!.sentence, 'I am hungry.');
+    });
+
     test('endpoint validation (https only; http for local dev hosts)', () {
       expect(isValidLlmEndpoint('https://a.example'), isTrue);
       expect(isValidLlmEndpoint('http://127.0.0.1:8000'), isTrue);

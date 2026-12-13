@@ -263,7 +263,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
     final cam = _cam;
     if (cam != null && cam.value.isInitialized) {
       _recognizer
-          .begin(camera: cam, description: cam.description, onText: _showRecognised, onProblem: _recognitionProblem)
+          .begin(camera: cam, description: cam.description, onText: _showRecognised, onProblem: _recognitionProblem, language: context.app.lang)
           .then((ok) {
             // recognition could not start (models / camera stream): do not pretend to be capturing
             if (!ok && mounted && _state == 'capturing') {

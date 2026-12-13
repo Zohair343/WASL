@@ -191,8 +191,10 @@ class LiveRecognizer {
     required CameraDescription description,
     required void Function(String text) onText,
     void Function(RecognitionProblem problem)? onProblem,
+    String language = 'en',
   }) async {
     cancel();
+    _client.language = language == 'ur' ? 'ur' : 'en';
     _onProblem = onProblem;
     _reported.clear();
     if (!await prepare() || _worker == null) {

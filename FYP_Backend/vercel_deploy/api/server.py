@@ -21,6 +21,7 @@ from flask import Flask, jsonify, request
 import gloss_llm                                   # unchanged desktop module
 from gloss_config import GLOSSES as _GLOSSES
 from gloss_llm import DEFAULT_MODEL, SentenceBuilder
+from translate_ur import translate_to_urdu
 
 GLOSSES = set(_GLOSSES)
 MAX_SIGNS = 8
@@ -118,10 +119,12 @@ def sentence():
         return _bad("unauthorized", 401)
     if _rate_limited(_ip()):
         return _bad("rate limited", 429)
+    body = request.get_json(silent=True)
     try:
-        slots = _parse_slots(request.get_json(silent=True))
+        slots = _parse_slots(body)
     except ValueError as e:
         return _bad(str(e))
+    lang = "ur" if isinstance(body, dict) and body.get("lang") == "ur" else "en"   # optional; default English
     builder = SentenceBuilder(model=DEFAULT_MODEL, client=_client())
     r = builder.build(slots)                       # same prompt, rules, retry and validation as live_llm.py
     for attempt in range(2):                       # transient network errors only (not key/quota/model/rule errors)
@@ -137,8 +140,15 @@ def sentence():
     fallback = not str(r.get("source", "")).startswith("gemini")
     if r.get("warning"):
         app.logger.warning("sentence fallback/warning: %s", r["warning"])
+    translation = None
+    if lang == "ur" and not fallback:             # translate the VALIDATED English sentence; English stays in `sentence`
+        text, terr = translate_to_urdu(_client(), DEFAULT_MODEL, r["sentence"], r["chosen"])
+        if text:
+            translation = {"lang": "ur", "text": text}
+        else:
+            app.logger.warning("urdu translation failed: %s", terr)
     return jsonify(sentence=r["sentence"], chosen=r["chosen"], switched=r["switched"],
-                   source=r["source"], fallback=fallback)
+                   source=r["source"], fallback=fallback, translation=translation)
 
 
 # Path-independent fallbacks: depending on how the platform routes a request, Flask can receive an unexpected path

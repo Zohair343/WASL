@@ -32,9 +32,14 @@ class SentenceClient {
   final Duration timeout;
   final http.Client _client;
 
+  /// Output language of the sentence: 'en' (default) or 'ur'. For 'ur' the server translates the validated English
+  /// sentence; if no Urdu translation comes back the English sentence is used.
+  String language = 'en';
+
   bool get configured => isValidLlmEndpoint(endpoint);
 
-  static Map<String, dynamic> payload(List<List<GlossScore>> slots) => {
+  static Map<String, dynamic> payload(List<List<GlossScore>> slots, {String language = 'en'}) => {
+    if (language != 'en') 'lang': language,
     'slots': [
       for (final s in slots)
         [
@@ -54,14 +59,19 @@ class SentenceClient {
         'Accept': 'application/json',
         if (token.isNotEmpty) 'X-WASL-Token': token,
       })
-      ..body = jsonEncode(payload(slots));
+      ..body = jsonEncode(payload(slots, language: language));
     try {
       final res = await _client.send(req).then(http.Response.fromStream).timeout(timeout);
       if (res.statusCode != 200) return null;
       final j = jsonDecode(utf8.decode(res.bodyBytes));
       if (j is! Map || j['sentence'] is! String) return null;
+      var text = j['sentence'] as String;
+      final tr = j['translation'];
+      if (language == 'ur' && tr is Map && tr['lang'] == 'ur' && tr['text'] is String && (tr['text'] as String).trim().isNotEmpty) {
+        text = (tr['text'] as String).trim(); // Urdu requested and delivered
+      }
       return SentenceResult(
-        sentence: j['sentence'] as String,
+        sentence: text,
         fallback: j['fallback'] != false, // anything but an explicit `false` is treated as "LLM not used"
         chosen: j['chosen'] is List ? (j['chosen'] as List).whereType<String>().toList() : const [],
       );
